@@ -1,4 +1,5 @@
 <?php
+// Steven Vernikov | 3/4/25 | It-202-002 | Phase 1 | syv4@njit.edu
 if (!isset($_SESSION['login'])) {
 ?>
   <h2>Please log in</h2><br>
@@ -16,7 +17,7 @@ if (!isset($_SESSION['login'])) {
   </form>
   <?php
 } else {
-   echo "<h2>Welcome to Inventory Helper, {$_SESSION['login']}</h2>";
+   echo "<h2>Welcome to Culinary Knives, {$_SESSION['login']}</h2>";
 ?>
    <br><br>
    <p>This program tracks category and item inventory</p>
