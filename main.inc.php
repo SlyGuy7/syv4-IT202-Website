@@ -1,28 +1,28 @@
 <?php
-session_start();
-if (!isset($_SESSION['login']) || $_SESSION['login'] !== true) {
-    header("Location: index.php");
-    exit();
+if (!isset($_SESSION['login'])) {
+?>
+  <h2>Please log in</h2><br>
+  <form name="login" action="index.php" method="post">
+    <label>Email:</label>
+    <input type="text" name="emailAddress" size="20">
+    <br>
+    <br>
+    <label>Password:</label>
+    <input type="password" name="password" size="20">
+    <br>
+    <br>
+    <input type="submit" value="Login">
+    <input type="hidden" name="content" value="validate">
+  </form>
+  <?php
+} else {
+   echo "<h2>Welcome to Inventory Helper, {$_SESSION['login']}</h2>";
+?>
+   <br><br>
+   <p>This program tracks category and item inventory</p>
+   <p>Please use the links in the navigation window</p>
+   <p>Please DO NOT use the browser navigation buttons!</p>
+   <a href="index.php?content=logout"><strong>Logout</strong></a>
+<?php
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome - Culinary Knife Set Inventory</title>
-</head>
-<body>
-    <h1>Welcome to the Culinary Knife Set Inventory Helper</h1>
-    <p>Hello, <?php echo $_SESSION['firstName'] . ' ' . $_SESSION['lastName'] . ' (' . $_SESSION['pronouns'] . ')'; ?>!</p>
-    <p>You are now logged in and can manage the inventory for the Culinary Knife Set store.</p>
-    <p>Use the navigation below to access different features:</p>
-    <ul>
-        <li><a href="#">View Inventory</a></li>
-        <li><a href="#">Add New Products</a></li>
-        <li><a href="#">Manage Orders</a></li>
-    </ul>
-    <p><a href="logout.inc.php">Logout</a></p>
-</body>
-</html>

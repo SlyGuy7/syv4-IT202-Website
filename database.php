@@ -1,15 +1,20 @@
 <?php
-// database.php
-
-$host = 'sql.njit.edu'; // Replace with your NJIT MySQL server host
-$dbname = 'CulinaryKnifeSetManagers'; // Replace with your database name
-$username = 'syv4'; // Replace with your NJIT MySQL username
-$password = '***REMOVED***'; // Replace with your NJIT MySQL password
-
-try {
-    $conn = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    die("Database connection failed: " . $e->getMessage());
-}
+ function getDB() {
+   $host = 'sql1.njit.edu';
+   $port = 3306;
+   $dbname = 'syv4';
+   $username = 'syv4';
+   $password = '***REMOVED***';
+   mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+   try {
+       $db = new mysqli($host, $username, $password, $dbname, $port);
+       error_log("You are connected to the $host database!");
+      // echo "You are connected to the $host database!";
+       return $db;
+   } catch (mysqli_sql_exception $e) {
+       error_log($e->getMessage(), 0);
+       echo $e->getMessage();
+   }
+ }
+ // getDB();
 ?>
