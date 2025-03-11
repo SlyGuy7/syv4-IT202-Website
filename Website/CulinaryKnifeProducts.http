@@ -1,0 +1,31 @@
+### Steven Vernikov | 3/11/25 | IT-202-002 | Phase 2 | syv4@njit.edu
+POST http://localhost:3000/add_culinaryknifeproduct.test.php
+Content-Type: application/x-www-form-urlencoded
+
+productID=9000
+&productCode=Test
+&productName=Test
+&productDescription=Test
+&bladeMaterial=Test
+&categoryID=100
+&wholesalePrice=49.99
+&listPrice=79.99
+###
+GET http://localhost:3000/list_culinaryknifeproducts.test.php
+###
+POST http://localhost:3000/change_culinaryknifeproduct.test.php
+Content-Type: application/x-www-form-urlencoded
+
+productID=9000
+&productCode=TEST
+&productName=7-inch Chef's Knife
+&productDescription=Professional-grade chef's knife with ergonomic handle.
+&bladeMaterial=StainlessSteel
+&categoryID=100
+&wholesalePrice=49.99
+&listPrice=79.99
+###
+POST http://localhost:3000/remove_culinaryknifeproduct.test.php
+Content-Type: application/x-www-form-urlencoded
+
+productID=9000
