@@ -130,5 +130,34 @@ class CulinaryKnifeProduct {
        $db->close();
        return $result;
    }
+   static function getProductByCategory($CategoryID)
+    {
+         $db = getDB();
+         $query = "SELECT * FROM CulinaryKnifeProducts WHERE CategoryID = $CategoryID";
+         $result = $db->query($query);
+         if (mysqli_num_rows($result) > 0) {
+              $products = array();
+              while ($row = $result->fetch_array(MYSQLI_ASSOC)) {
+                $product = new CulinaryKnifeProduct(
+                     $row['ProductID'],
+                     $row['ProductCode'],
+                     $row['ProductName'],
+                     $row['Description'],
+                     $row['BladeMaterial'],
+                        $row['CategoryID'],
+                            $row['WholesalePrice'],
+                            $row['ListPrice'],
+                     $row['DateCreated']
+                );
+                array_push($products, $product);
+                unset($product);
+              }
+              $db->close();
+              return $products;
+         } else {
+              $db->close();
+              return NULL;
+         }
+    }
 }
 ?>

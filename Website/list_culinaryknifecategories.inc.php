@@ -3,7 +3,7 @@
 <form name="categories" method="post">
    <select name="categoryID" size="20">
       <?php
-  include("culinaryknifecategory.php");
+  // include("culinaryknifecategory.php");
    $categories = CulinaryKnifeCategory::getCategories();
    foreach($categories as $category) {
       $categoryID = $category->categoryID;

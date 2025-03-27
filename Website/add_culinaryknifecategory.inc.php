@@ -1,6 +1,6 @@
 <?php
 // Steven Vernikov | 3/11/25 | IT-202-002 | Phase 2 | syv4@njit.edu
-include("culinaryknifecategory.php");
+// include("culinaryknifecategory.php");
 // if (isset($_SESSION['login'])) {
    $categoryID = filter_input(INPUT_POST, 'categoryID', FILTER_VALIDATE_INT);
    if ((trim($categoryID) == '') or (!is_int($categoryID))) {
@@ -8,7 +8,7 @@ include("culinaryknifecategory.php");
    } else {
        $categoryCode = htmlspecialchars($_POST['categoryCode']);
        $categoryName = htmlspecialchars($_POST['categoryName']);
-        $AisleNumber = htmlspecialchars($_POST['AisleNumber']);
+       $AisleNumber = htmlspecialchars($_POST['AisleNumber']);
        $category = new CulinaryKnifeCategory($categoryID, $categoryCode, $categoryName, $AisleNumber, null);
        $result = $category->save();
        if ($result)

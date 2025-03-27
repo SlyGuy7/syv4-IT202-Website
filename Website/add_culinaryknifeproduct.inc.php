@@ -1,6 +1,6 @@
 <?php
 // Steven Vernikov | 3/11/25 | IT-202-002 | Phase 2 | syv4@njit.edu
-include("culinaryknifeproduct.php");
+// include("culinaryknifeproduct.php");
 // if (isset($_SESSION['login'])) {
    $productID = filter_input(INPUT_POST, 'productID', FILTER_VALIDATE_INT);
    if ((trim($productID) == '') or (!is_int($productID))) {

@@ -1,6 +1,8 @@
 <?php
 // Steven Vernikov | 3/11/25 | IT-202-002 | Phase 2 | syv4@njit.edu
 require_once('database.php');
+require_once('culinaryknifeproduct.php');
+require_once('culinaryknifecategory.php');
 class CulinaryKnifeCategory
 {
    public $categoryID;

@@ -3,7 +3,7 @@
 <form name="products" method="post">
    <select name="productID" size="20">
       <?php
-  include("culinaryknifeproduct.php");
+  // include("culinaryknifeproduct.php");
    $products = CulinaryKnifeProduct::getProducts();
    foreach($products as $product) {
       $productID = $product->ProductID;
