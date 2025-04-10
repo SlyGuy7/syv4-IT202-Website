@@ -9,6 +9,8 @@ include('culinaryknifecategory.php');
 <html>
 <head>
     <title>Culinary Knives</title>
+    <link rel="stylesheet" type="text/css" href="ih_styles.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
 </head>
 <body>
    <!-- Header Section -->

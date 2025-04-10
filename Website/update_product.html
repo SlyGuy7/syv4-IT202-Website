@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- // Steven Vernikov | 4/10/25 | IT-202-002 | Phase 4 | syv4@njit.edu -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Product</title>
+</head>
+<body>
+  <h2>Update Product</h2>
+
+  <form action="update_product.php" method="POST">
+    <label>Product ID:</label>
+    <input type="text" name="productID" value="PRD001" required minlength="3" maxlength="10"><br><br>
+
+    <label>Product Code:</label>
+    <input type="text" name="productCode" value="CODE123" required minlength="3" maxlength="10"><br><br>
+
+    <label>Product Name:</label>
+    <input type="text" name="productName" value="Wireless Mouse" required minlength="10" maxlength="100"><br><br>
+
+    <label>Description:</label>
+    <input type="text" name="description" value="High precision wireless mouse with ergonomic design and long battery life." required minlength="100" maxlength="255"><br><br>
+
+    <label>Blade Material:</label>
+    <input type="text" name="bladeMaterial" value="Stainless Steel" required minlength="3" maxlength="50"><br><br>
+
+    <label>Category ID:</label>
+    <input type="text" name="categoryID" value="CAT001" required minlength="3" maxlength="10"><br><br>
+
+    <label>Wholesale Price ($):</label>
+    <input type="number" name="wholesalePrice" value="15.99" step="0.01" min="0.01" max="10000" required><br><br>
+
+    <label>List Price ($):</label>
+    <input type="number" name="listPrice" value="24.99" step="0.01" min="0.01" max="20000" required><br><br>
+
+    <button type="submit">Update Product</button>
+  </form>
+</body>
+</html>
