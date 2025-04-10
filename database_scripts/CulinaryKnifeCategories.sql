@@ -3,7 +3,7 @@
 -- http://www.phpmyadmin.net
 --
 -- Host: sql1.njit.edu
--- Generation Time: Mar 27, 2025 at 08:41 PM
+-- Generation Time: Apr 10, 2025 at 08:14 PM
 -- Server version: 8.0.17
 -- PHP Version: 7.4.8
 
@@ -62,7 +62,8 @@ INSERT INTO `categories` (`categoryID`, `categoryCode`, `categoryName`) VALUES
 (101, 'GTR', 'Guitars'),
 (102, 'PIN', 'Piano'),
 (200, 'BAS', 'Basses'),
-(300, 'DRM', 'Drums');
+(300, 'DRM', 'Drums'),
+(800, '750', 'Flute');
 
 -- --------------------------------------------------------
 
@@ -106,10 +107,16 @@ CREATE TABLE IF NOT EXISTS `CulinaryKnifeCategories` (
 
 INSERT INTO `CulinaryKnifeCategories` (`CategoryID`, `CategoryCode`, `CategoryName`, `AisleNumber`, `DateCreated`) VALUES
 (100, 'CHEF', 'Chef''s Knife', 5, '2025-03-11 10:41:52'),
+(110, '100', 'test', 2, '2025-04-10 14:47:23'),
+(111, '122', 'sa', 0, '2025-04-10 14:48:54'),
+(120, '120', 'Test Two', 2, '2025-04-10 14:50:32'),
+(123, 'abc', '12', 1, '2025-04-10 15:34:40'),
+(126, '1111', 'Test', 12, '2025-04-10 15:55:24'),
 (200, 'PAR', 'Paring Knife', 3, '2025-03-11 10:41:52'),
 (300, 'BREAD', 'Bread Knife', 4, '2025-03-11 10:41:52'),
 (400, 'STEAK', 'Steak Knife Set', 6, '2025-03-11 10:41:52'),
 (500, 'BUTTER', 'Butter Knife', 2, '2025-03-11 10:41:52'),
+(600, 'Cleaver', 'Cleaver Knife', 7, '2025-04-08 12:08:02'),
 (900, '123', 'Test', 2, '2025-03-27 16:25:12');
 
 -- --------------------------------------------------------
@@ -135,8 +142,11 @@ CREATE TABLE IF NOT EXISTS `CulinaryKnifeProducts` (
 --
 
 INSERT INTO `CulinaryKnifeProducts` (`ProductID`, `ProductCode`, `ProductName`, `Description`, `BladeMaterial`, `CategoryID`, `WholesalePrice`, `ListPrice`, `DateCreated`) VALUES
+(100, '231', 'Test2', 'Test2', 'Test2', 100, 12.99, 21.99, '2025-04-10 15:58:08'),
+(213, '111', 'Test', 'Test', 'Test', 100, 12.99, 13.99, '2025-04-10 16:00:17'),
+(600, 'CLVR', 'Cleaver Knife', 'Butcher''s Favorite Knife', 'Steel', 600, 199.99, 209.99, '2025-04-08 12:09:23'),
 (700, 'Test', 'Test', 'Test', 'Test', 100, 29.99, 28.94, '2025-03-27 16:32:07'),
-(1000, 'CHFKN8', '8-inch Chef''s Knife', 'Professional-grade chef''s knife with ergonomic handle.', 'Stainless Steel', 100, 57.99, 79.99, '2025-03-11 10:41:56'),
+(1000, 'CHFKN8', '8-inch Chef''s Knife', 'Professional-grade chef''s knife with ergonomic handle.', 'Stainless Steel', 100, 57.99, 800.00, '2025-03-11 10:41:56'),
 (2000, 'PAR4', '4-inch Paring Knife', 'Precision blade for peeling and small cuts.', 'High Carbon Steel', 200, 19.99, 29.99, '2025-03-11 10:41:56'),
 (3000, 'BRD10', '10-inch Bread Knife', 'Serrated knife for slicing through bread without crushing.', 'Stainless Steel', 300, 24.99, 39.99, '2025-03-11 10:41:56'),
 (4000, 'STKSET', 'Premium Steak Knife Set', 'Set of four high-quality steak knives.', 'Surgical Steel', 400, 39.99, 59.99, '2025-03-11 10:41:56'),
@@ -156,7 +166,7 @@ CREATE TABLE IF NOT EXISTS `CulinaryKnifeSetManagers` (
   `firstName` varchar(60) NOT NULL,
   `lastName` varchar(60) NOT NULL,
   `dateCreated` datetime NOT NULL
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci AUTO_INCREMENT=13 ;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci AUTO_INCREMENT=12 ;
 
 --
 -- Dumping data for table `CulinaryKnifeSetManagers`

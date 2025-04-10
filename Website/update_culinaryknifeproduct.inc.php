@@ -51,6 +51,7 @@ if (!isset($_POST['culinaryKnifeProductID']) or (!is_numeric($_POST['culinaryKni
            <input type="submit" name="answer" value="Cancel">
            <input type="hidden" name="ProductID" value="<?php echo $ProductID; ?>">
            <input type="hidden" name="content" value="change_culinaryknifeproduct">
+           
        </form>
    <?php
    } else {
