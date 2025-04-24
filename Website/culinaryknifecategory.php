@@ -1,8 +1,8 @@
 <?php
 // Steven Vernikov | 3/11/25 | IT-202-002 | Phase 2 | syv4@njit.edu
 require_once('database.php');
-require_once('culinaryknifeproduct.php');
-require_once('culinaryknifecategory.php');
+// require_once('culinaryknifeproduct.php');
+// require_once('culinaryknifecategory.php');
 class CulinaryKnifeCategory
 {
    public $categoryID;
@@ -90,7 +90,7 @@ class CulinaryKnifeCategory
    {
        $db = getDB();
        $query = "UPDATE CulinaryKnifeCategories SET categoryID = ?, categoryCode = ?, " .
-           "categoryName = ?, aislenumber = ? " .
+           "categoryName = ?, AisleNumber = ? " .
            "WHERE categoryID = $this->categoryID";
        $stmt = $db->prepare($query);
        $stmt->bind_param(
@@ -112,5 +112,17 @@ class CulinaryKnifeCategory
        $db->close();
        return $result;
    }
+static function getTotalCategories()
+{
+   $db = getDB();
+   $query = "SELECT COUNT(CategoryID) FROM CulinaryKnifeCategories";
+   $result = $db->query($query);
+   $row = $result->fetch_array();
+   if ($row) {
+       return $row[0];
+   } else {
+       return NULL;
+   }
+}
 }
 ?>

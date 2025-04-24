@@ -159,5 +159,52 @@ class CulinaryKnifeProduct {
               return NULL;
          }
     }
+    static function getTotalProuct()
+{
+    $db = getDB();
+    $query = "SELECT COUNT(*) as total FROM items";
+    $result = $db->query($query);
+    if ($result) {
+        $row = $result->fetch_array(MYSQLI_ASSOC);
+        $totalItems = $row['total'];
+        $db->close();
+        return $totalItems;
+    } else {
+        $db->close();
+        return 0;
+    }
+}
+    // similar to getTotalCategories
+    static function getTotalListPrice()
+    {
+        $db = getDB();
+        $query = "SELECT SUM(listPrice) as total FROM items";
+        $result = $db->query($query);
+        if ($result) {
+            $row = $result->fetch_array(MYSQLI_ASSOC);
+            $totalListPrice = $row['total'];
+            $db->close();
+            return $totalListPrice;
+        } else {
+            $db->close();
+            return 0;
+        }
+    }
+    // use SUM instead of COUNT
+    static function getTotalWholesalePrice()
+    {
+        $db = getDB();
+        $query = "SELECT SUM(listPrice) as total FROM CulinaryKnifeProducts";
+        $result = $db->query($query);
+        if ($result) {
+            $row = $result->fetch_array(MYSQLI_ASSOC);
+            $totalListPrice = $row['total'];
+            $db->close();
+            return $totalListPrice;
+        } else {
+            $db->close();
+            return 0;
+        }
+    }
 }
 ?>

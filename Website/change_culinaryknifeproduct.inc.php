@@ -2,8 +2,11 @@
 // Steven Vernikov | 3/11/25 | IT-202-002 | Phase 2 | syv4@njit.edu
 error_log("Change \$_POST - " . print_r($_POST, true));
 // include("culinaryknifeProduct.php");
-if (isset($_POST['answer']) and $_POST['answer'] == 'Update Product') {
+require_once("culinaryknifeproduct.php"); 
+if (isset($_SESSION['login'])) {
    $ProductID = $_POST['ProductID'];
+if (isset($_POST['answer']) and $_POST['answer'] == 'Update Product') {
+   //$ProductID = $_POST['ProductID'];
    $answer = $_POST['answer'];
    if ($answer == "Update Product") {
       $Product = CulinaryKnifeProduct::findProduct($ProductID);
@@ -26,4 +29,5 @@ if (isset($_POST['answer']) and $_POST['answer'] == 'Update Product') {
    }
 } else {
    echo "<h2>Unable to make changes.</h2>\n";
+}
 }

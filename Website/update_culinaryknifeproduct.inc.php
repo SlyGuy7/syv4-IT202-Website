@@ -1,13 +1,13 @@
 <!-- // Steven Vernikov | 3/26/25 | IT-202-002 | Phase 3 | syv4@njit.edu -->
 <?php
-error_log("Update \$_POST -- " . print_r($_POST, true));
-if (!isset($_POST['culinaryKnifeProductID']) or (!is_numeric($_POST['culinaryKnifeProductID']))) {
+print_r($_POST);
+if (!isset($_POST['productID']) or (!is_numeric($_POST['productID']))) {
 ?>
    <h2>You did not select a valid ProductID value</h2>
    <a href="index.php?content=list_culinaryknifeproducts">List Products</a>
-   <?php
+    <?php
 } else {
-   $ProductID = $_POST['culinaryKnifeProductID'];
+   $ProductID = $_POST['productID'];
    $Product = CulinaryKnifeProduct::findProduct($ProductID);
    if ($Product) {
    ?>
