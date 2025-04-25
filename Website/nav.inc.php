@@ -58,7 +58,7 @@
            <td>
                <form action="index.php" method="post">
                    <label>Search for Product:</label><br>
-                   <input type="text" name="culinaryKnifeProductID" size="14" />
+                   <input type="text" name="productID" size="14" />
                    <input type="submit" value="find" />
                    <input type="hidden" name="content" value="update_culinaryknifeproduct" />
                </form>
