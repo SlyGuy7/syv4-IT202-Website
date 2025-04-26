@@ -6,7 +6,6 @@ include("culinaryknifeproducts.php");
 $totalCategories = CulinaryKnifeCategory::getTotalCategories();
 $totalItems      = CulinaryKnifeProduct::getTotalProducts();
 $listpricetotal  = CulinaryKnifeProduct::getTotalListPrice();
-
 $doc = new DOMDocument("1.0");
 $inventory = $doc->createElement("inventory");
 $inventory = $doc->appendChild($inventory);
