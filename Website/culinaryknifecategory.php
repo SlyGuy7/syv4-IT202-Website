@@ -115,7 +115,7 @@ class CulinaryKnifeCategory
 static function getTotalCategories()
 {
    $db = getDB();
-   $query = "SELECT COUNT(CategoryID) FROM CulinaryKnifeCategories";
+   $query = "SELECT COUNT(categoryID) FROM CulinaryKnifeCategories";
    $result = $db->query($query);
    $row = $result->fetch_array();
    if ($row) {

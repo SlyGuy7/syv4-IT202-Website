@@ -12,7 +12,7 @@ include('culinaryknifecategory.php');
 <head>
     <title>Culinary Knives</title>
     <link rel="stylesheet" type="text/css" href="ih_styles.css">
-    <script src=realtime.js></script>
+    <script src="realtime.js"></script>
     <link rel="icon" type="image/png" href="images/logo.png">
 </head>
 
@@ -48,6 +48,7 @@ include('culinaryknifecategory.php');
         <?php include('footer.inc.php'); ?>
     </footer>
 </body>
+
 </html>
 <?php
 ob_end_flush();

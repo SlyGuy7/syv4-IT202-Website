@@ -1,4 +1,3 @@
-Steven Vernikov | 4/24/25 | IT-202-002 | Phase 5 | syv4@njit.edu
 <style>
   aside {
      font-family: Geneva, Tahoma, sans-serif;
@@ -16,10 +15,10 @@ Steven Vernikov | 4/24/25 | IT-202-002 | Phase 5 | syv4@njit.edu
 <h1 style="color: #fbd79c;">Real-Time Inventory Info</h1>
 <br>
 <br>
-<h3>Category Count: </h3><span id="categorycount"></span>
+<h3>Category Count: </h3><span id="categoryID"></span>
 <br><br>
- <h3>Item Count: </h3><span id="itemcount"></span>
+ <h3>Item Count: </h3><span id="productID"></span>
 <br><br>
 <h3>List Price Total: </h3><span id="listpricetotal"></span>
 <br><br>
-<h3>Wholesale Price Total: </h3><span id="wholesaletotal"></span>
+<h4>WholesalePrice: </h4><span id="Wholesaleprice"></span>

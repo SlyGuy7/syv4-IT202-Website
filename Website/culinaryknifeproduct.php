@@ -159,52 +159,43 @@ class CulinaryKnifeProduct {
               return NULL;
          }
     }
-    static function getTotalProuct()
+/**
+ * Get total number of products
+ */
+public static function getTotalProducts()
 {
-    $db = getDB();
-    $query = "SELECT COUNT(*) as total FROM items";
+    $db    = getDB();
+    $query = "SELECT COUNT(*) AS total FROM CulinaryKnifeProducts";
     $result = $db->query($query);
-    if ($result) {
-        $row = $result->fetch_array(MYSQLI_ASSOC);
-        $totalItems = $row['total'];
-        $db->close();
-        return $totalItems;
-    } else {
-        $db->close();
-        return 0;
-    }
+    $row    = $result ? $result->fetch_assoc() : null;
+    $db->close();
+    return $row ? (int)$row['total'] : 0;
 }
-    // similar to getTotalCategories
-    static function getTotalListPrice()
-    {
-        $db = getDB();
-        $query = "SELECT SUM(listPrice) as total FROM items";
-        $result = $db->query($query);
-        if ($result) {
-            $row = $result->fetch_array(MYSQLI_ASSOC);
-            $totalListPrice = $row['total'];
-            $db->close();
-            return $totalListPrice;
-        } else {
-            $db->close();
-            return 0;
-        }
-    }
-    // use SUM instead of COUNT
-    static function getTotalWholesalePrice()
-    {
-        $db = getDB();
-        $query = "SELECT SUM(listPrice) as total FROM CulinaryKnifeProducts";
-        $result = $db->query($query);
-        if ($result) {
-            $row = $result->fetch_array(MYSQLI_ASSOC);
-            $totalListPrice = $row['total'];
-            $db->close();
-            return $totalListPrice;
-        } else {
-            $db->close();
-            return 0;
-        }
-    }
+
+/**
+ * Get total sum of ListPrice across all products
+ */
+public static function getTotalListPrice()
+{
+    $db    = getDB();
+    $query = "SELECT SUM(ListPrice) AS total FROM CulinaryKnifeProducts";
+    $result = $db->query($query);
+    $row    = $result ? $result->fetch_assoc() : null;
+    $db->close();
+    return $row ? (float)$row['total'] : 0.0;
+}
+
+/**
+ * Get total sum of WholesalePrice across all products
+ */
+public static function getTotalWholesalePrice()
+{
+    $db    = getDB();
+    $query = "SELECT SUM(WholesalePrice) AS total FROM CulinaryKnifeProducts";
+    $result = $db->query($query);
+    $row    = $result ? $result->fetch_assoc() : null;
+    $db->close();
+    return $row ? (float)$row['total'] : 0.0;
+}
 }
 ?>
