@@ -60,7 +60,7 @@
                    <label>Search for Product:</label><br>
                    <input type="text" name="productID" size="14" />
                    <input type="submit" value="find" />
-                   <input type="hidden" name="content" value="update_culinaryknifeproduct" />
+                   <input type="hidden" name="content" value="displayculinaryknifeproduct" />
                </form>
            </td>
        </tr>
