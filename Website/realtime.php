@@ -1,30 +1,30 @@
 <?php
 ob_start();
-include "culinaryknifecategory.php";
-include "culinaryknifeproduct.php";
-
-// 1) Fetch all four values
+include("culinaryknifecategory.php");
+include("culinaryknifeproducts.php");
+// Fetch values using the static methods from category.php and item.php
 $totalCategories = CulinaryKnifeCategory::getTotalCategories();
 $totalItems      = CulinaryKnifeProduct::getTotalProducts();
-$listTotal       = CulinaryKnifeProduct::getTotalListPrice();
-$wholesaleTotal  = CulinaryKnifeProduct::getTotalWholesalePrice();
+$listpricetotal  = CulinaryKnifeProduct::getTotalListPrice();
 
-// 2) Build XML
-$doc       = new DOMDocument("1.0");
+$doc = new DOMDocument("1.0");
 $inventory = $doc->createElement("inventory");
-$doc->appendChild($inventory);
+$inventory = $doc->appendChild($inventory);
 
-function addNode($doc, $parent, $name, $value) {
-    $node = $doc->createElement($name, $value);
-    $parent->appendChild($node);
-}
+// Add <categories> XML element with value
+$categories = $doc->createElement("categories", $totalCategories);
+$categories = $inventory->appendChild($categories);
 
-addNode($doc, $inventory, "categories",      $totalCategories);
-addNode($doc, $inventory, "items",           $totalItems);
-addNode($doc, $inventory, "listpricetotal",  $listTotal);
-addNode($doc, $inventory, "wholesaleprice",  $wholesaleTotal);
+// Add <items> XML element with value
+$items = $doc->createElement("items", $totalItems);
+$items = $inventory->appendChild($items);
 
-// 3) Output
-header("Content-Type: application/xml");
+// Add <listpricetotal> XML element with value
+$listpricetotals = $doc->createElement("listpricetotal", $listpricetotal);
+$listpricetotals = $inventory->appendChild($listpricetotals);
+
+$output = $doc->saveXML();
+header("Content-type: application/xml");
 ob_end_clean();
-echo $doc->saveXML();
+echo $output;
+?>
