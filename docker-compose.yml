@@ -1,0 +1,43 @@
+# One command to run everything:  docker compose up --build
+# Then open http://localhost:8080 and sign in with demo@culinaryknives.com / sharpknives.
+# Start over with a fresh database:  docker compose down -v
+
+name: culinary-knives
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: knives
+      MYSQL_USER: knives
+      MYSQL_PASSWORD: ${DB_PASSWORD:-knives-dev}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-dev}
+    volumes:
+      - db-data:/var/lib/mysql
+      # Run once, the first time the database volume is created.
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: knives
+      DB_USER: knives
+      DB_PASSWORD: ${DB_PASSWORD:-knives-dev}
+      APP_DEMO: ${APP_DEMO:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

@@ -1,0 +1,14 @@
+# Local settings and secrets
+.env
+
+# Composer dev dependencies
+/vendor/
+
+# Test and tool caches
+.phpunit.cache/
+.phpunit.result.cache
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
