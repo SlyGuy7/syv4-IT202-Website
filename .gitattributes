@@ -1,0 +1,4 @@
+# Store text files with LF endings; shell scripts must stay LF even on Windows checkouts.
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
